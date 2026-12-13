@@ -20,6 +20,7 @@
         "spatie/laravel-data": "^4.23"
     },
     "require-dev": {
+        "driftingly/rector-laravel": "^2.7",
         "fakerphp/faker": "^1.23",
         "larastan/larastan": "^3.15",
         "laravel/boost": "^2.11",
@@ -29,7 +30,8 @@
         "mockery/mockery": "^1.6",
         "nunomaduro/collision": "^8.6",
         "pestphp/pest": "^4.7",
-        "pestphp/pest-plugin-laravel": "^4.1"
+        "pestphp/pest-plugin-laravel": "^4.1",
+        "rector/rector": "^2.9"
     },
     "autoload": {
         "psr-4": {
@@ -57,8 +59,19 @@
             "@php artisan dev"
         ],
         "test": [
-            "@php artisan config:clear --ansi @no_additional_args",
+            "@php -r \"@unlink('bootstrap/cache/config.php');\" --",
             "@php artisan test"
+        ],
+        "lint": "pint --test",
+        "format": "pint",
+        "analyse": "phpstan analyse --memory-limit=1G",
+        "refactor": "rector",
+        "refactor:check": "rector --dry-run",
+        "check": [
+            "@lint",
+            "@refactor:check",
+            "@analyse",
+            "@test"
         ],
         "db:migrate": "@php artisan migrate --database=pgsql_migrations",
         "db:fresh": "@php artisan migrate:fresh --database=pgsql_migrations --seed",
@@ -96,5 +109,16 @@
         }
     },
     "minimum-stability": "stable",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "scripts-descriptions": {
+        "test": "Run the Pest test suite (clears cached config first so phpunit.xml env applies). Extra args go to artisan test, e.g. composer test -- --filter=Health",
+        "lint": "Check code style with Pint (no changes; fails if anything is off).",
+        "format": "Fix code style with Pint.",
+        "analyse": "Static analysis with Larastan (level from phpstan.neon).",
+        "check": "Run lint, refactor:check, analyse and test, the same checks as CI.",
+        "db:migrate": "Run migrations as the schema owner (pgsql_migrations).",
+        "db:fresh": "Drop all tables, re-run migrations as the owner and seed.",
+        "refactor": "Apply Rector refactorings (run `composer format` afterwards).",
+        "refactor:check": "Show what Rector would change; fails if anything would (CI)."
+    }
 }

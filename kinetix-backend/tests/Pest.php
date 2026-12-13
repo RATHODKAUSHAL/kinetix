@@ -1,6 +1,7 @@
 <?php
 
-use Tests\Concerns\RefreshDatabaseAsOwner;
+declare(strict_types=1);
+
 use Tests\TestCase;
 
 /*
@@ -15,7 +16,7 @@ use Tests\TestCase;
 */
 
 pest()->extend(TestCase::class)
- // ->use(RefreshDatabaseAsOwner::class)
+ // ->use(Tests\Concerns\RefreshDatabaseAsOwner::class)
     ->in('Feature');
 
 /*
@@ -44,7 +45,7 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+function something(): void
 {
     // ..
 }

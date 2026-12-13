@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Redis;
 
-it('reports ok when every dependency is reachable', function () {
+it('reports ok when every dependency is reachable', function (): void {
     $this->getJson('/api/health')
         ->assertOk()
         ->assertJsonPath('success', true)
@@ -15,7 +15,7 @@ it('reports ok when every dependency is reachable', function () {
         ->assertJsonStructure(['meta' => ['checked_at']]);
 });
 
-it('returns 503 when the database is unreachable', function () {
+it('returns 503 when the database is unreachable', function (): void {
     config(['database.connections.pgsql.port' => 1]);
     DB::purge('pgsql');
 
@@ -28,7 +28,7 @@ it('returns 503 when the database is unreachable', function () {
         ->assertJsonPath('error.code', 'SERVICE_UNAVAILABLE');
 });
 
-it('returns 503 when redis is unreachable', function () {
+it('returns 503 when redis is unreachable', function (): void {
     Redis::shouldReceive('connection->ping')->andThrow(new RuntimeException('Connection refused'));
 
     $this->getJson('/api/health')
@@ -37,7 +37,7 @@ it('returns 503 when redis is unreachable', function () {
         ->assertJsonPath('data.checks.database.status', 'ok');
 });
 
-it('hides error details when debug is off', function () {
+it('hides error details when debug is off', function (): void {
     config(['app.debug' => false]);
     Redis::shouldReceive('connection->ping')->andThrow(new RuntimeException('secret-host:6379 refused'));
 

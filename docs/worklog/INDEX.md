@@ -12,3 +12,6 @@ One line per entry, oldest first. See [README.md](README.md) for how to add an e
 | [0006](entries/0006-2026-12-06-worklog-created/README.md) | 2026-12-06 | Worklog created | — | docs | Claude | done |
 | [0007](entries/0007-2026-12-13-api-health-endpoint/README.md) | 2026-12-13 | Readiness endpoint `GET /api/health` | 3 | backend | Claude | done |
 | [0008](entries/0008-2026-12-13-database-roles-and-connections/README.md) | 2026-12-13 | Database roles and connections | 3 | backend | Claude | done |
+| [0009](entries/0009-2026-12-13-strict-mode-and-composer-scripts/README.md) | 2026-12-13 | Strict Eloquent, safe production commands, composer scripts | 3 | backend | Claude | done |
+| [0010](entries/0010-2026-12-13-rector/README.md) | 2026-12-13 | Rector added and applied | 3 | backend | Claude | done |
+| [0011](entries/0011-2026-12-13-security-update-laravel-guzzle/README.md) | 2026-12-13 | Security update: Laravel 13.46.0, Guzzle 8.7.0 | — | backend | Claude | done |
