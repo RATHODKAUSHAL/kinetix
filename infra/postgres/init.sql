@@ -1,0 +1,31 @@
+-- Roles
+CREATE ROLE kinetix_owner LOGIN PASSWORD 'owner_local_pw';
+CREATE ROLE kinetix_app   LOGIN PASSWORD 'app_local_pw' NOSUPERUSER NOBYPASSRLS;
+
+-- Databases
+CREATE DATABASE kinetix         OWNER kinetix_owner;
+CREATE DATABASE kinetix_testing OWNER kinetix_owner;
+
+-- Main database
+\connect kinetix
+CREATE EXTENSION IF NOT EXISTS vector;
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+CREATE EXTENSION IF NOT EXISTS citext;
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+GRANT USAGE ON SCHEMA public TO kinetix_app;
+ALTER DEFAULT PRIVILEGES FOR ROLE kinetix_owner IN SCHEMA public
+  GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO kinetix_app;
+ALTER DEFAULT PRIVILEGES FOR ROLE kinetix_owner IN SCHEMA public
+  GRANT USAGE, SELECT ON SEQUENCES TO kinetix_app;
+
+-- Testing database
+\connect kinetix_testing
+CREATE EXTENSION IF NOT EXISTS vector;
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+CREATE EXTENSION IF NOT EXISTS citext;
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+GRANT USAGE ON SCHEMA public TO kinetix_app;
+ALTER DEFAULT PRIVILEGES FOR ROLE kinetix_owner IN SCHEMA public
+  GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO kinetix_app;
+ALTER DEFAULT PRIVILEGES FOR ROLE kinetix_owner IN SCHEMA public
+  GRANT USAGE, SELECT ON SEQUENCES TO kinetix_app;
