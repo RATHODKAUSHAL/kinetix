@@ -11,3 +11,4 @@ One line per entry, oldest first. See [README.md](README.md) for how to add an e
 | [0005](entries/0005-2026-12-06-docker-env-fixes-and-ports/README.md) | 2026-12-06 | Docker access, backend database fix and port change | 2, 3 | infra, backend, frontend | Developer + Claude | done |
 | [0006](entries/0006-2026-12-06-worklog-created/README.md) | 2026-12-06 | Worklog created | — | docs | Claude | done |
 | [0007](entries/0007-2026-12-13-api-health-endpoint/README.md) | 2026-12-13 | Readiness endpoint `GET /api/health` | 3 | backend | Claude | done |
+| [0008](entries/0008-2026-12-13-database-roles-and-connections/README.md) | 2026-12-13 | Database roles and connections | 3 | backend | Claude | done |

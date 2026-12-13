@@ -84,14 +84,48 @@ return [
             ]) : [],
         ],
 
+        /*
+         * Runtime connection, used by HTTP requests, jobs and the scheduler.
+         * Logs in as `kinetix_app`: no DDL rights, no BYPASSRLS, so Row-Level Security always applies.
+         * Reads go to DB_READ_HOST (a replica in production) and writes to DB_WRITE_HOST; both fall back
+         * to DB_HOST. `sticky` sends reads to the writer for the rest of a request after any write, so a
+         * request always sees its own changes even when the replica lags.
+         */
         'pgsql' => [
             'driver' => 'pgsql',
             'url' => env('DB_URL'),
-            'host' => env('DB_HOST', '127.0.0.1'),
+            'read' => [
+                'host' => [env('DB_READ_HOST', env('DB_HOST', '127.0.0.1'))],
+            ],
+            'write' => [
+                'host' => [env('DB_WRITE_HOST', env('DB_HOST', '127.0.0.1'))],
+            ],
+            'sticky' => true,
             'port' => env('DB_PORT', '5432'),
-            'database' => env('DB_DATABASE', 'laravel'),
-            'username' => env('DB_USERNAME', 'root'),
+            'database' => env('DB_DATABASE', 'kinetix'),
+            'username' => env('DB_USERNAME', 'kinetix_app'),
             'password' => env('DB_PASSWORD', ''),
+            'charset' => env('DB_CHARSET', 'utf8'),
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'search_path' => 'public',
+            'sslmode' => env('DB_SSLMODE', 'prefer'),
+        ],
+
+        /*
+         * Schema-owner connection, used ONLY to run migrations:
+         * `php artisan migrate --database=pgsql_migrations` (or `composer db:migrate`).
+         * Logs in as `kinetix_owner`, which owns the tables, and always talks to the primary (DB_WRITE_HOST).
+         * Never use it in application code.
+         */
+        'pgsql_migrations' => [
+            'driver' => 'pgsql',
+            'url' => env('DB_MIGRATIONS_URL'),
+            'host' => env('DB_WRITE_HOST', env('DB_HOST', '127.0.0.1')),
+            'port' => env('DB_PORT', '5432'),
+            'database' => env('DB_DATABASE', 'kinetix'),
+            'username' => env('DB_MIGRATIONS_USERNAME', 'kinetix_owner'),
+            'password' => env('DB_MIGRATIONS_PASSWORD', ''),
             'charset' => env('DB_CHARSET', 'utf8'),
             'prefix' => '',
             'prefix_indexes' => true,
